@@ -402,9 +402,9 @@ The libraries used (Expo, React Native, TanStack Query, Reanimated, Gesture Hand
 
 ## Author
 
-**Enzo Felix** — Mobile Developer
+**Enzo Felix** — Software engineer focused on AI
 
-[GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
+[Portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
 
 ---
 
