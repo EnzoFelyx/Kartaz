@@ -1,193 +1,63 @@
 # Kartaz
 
-Jogo mobile multiplayer de exploração no mapa com cartas colecionáveis de futebol, em React Native, com servidor autoritativo em tempo real (Colyseus + H3), arquitetura MVVM e regras de jogo em funções puras.
+Jogo de mapa multiplayer para celular: ande arrastando o mapa, encontre cartas de futebol e troque com outros jogadores em tempo real.
 
 **Português** · [English](README.en.md) · [Como jogar](Como_jogar.md)
 
-![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Reanimated](https://img.shields.io/badge/Reanimated-4.5-001A72)
-![Colyseus](https://img.shields.io/badge/Colyseus-0.17-F0503C)
-![H3](https://img.shields.io/badge/H3-4.5-1F7A8C)
+![React Native](https://img.shields.io/badge/React_Native-20232A?logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Colyseus](https://img.shields.io/badge/Colyseus-F0503C)
+![H3](https://img.shields.io/badge/H3-1F7A8C)
 
-> ⚠️ **Projeto didático, sem fins lucrativos.** As cartas usam nomes e imagens baseadas em fotos de **pessoas reais** (jogadores de futebol). Por isso o Kartaz existe apenas como projeto de estudo e portfólio: não é vendido, não tem anúncios nem compras reais, não gera receita e não será publicado em lojas. Leia o [Aviso legal](#aviso-legal).
+<a href="https://youtu.be/I-fDqdkY11U"><img src="https://img.youtube.com/vi/I-fDqdkY11U/hqdefault.jpg" alt="Vídeo do Kartaz: dois celulares jogando ao mesmo tempo no mapa" width="560"></a>
 
-## Demonstração
+[Ver o vídeo](https://youtu.be/I-fDqdkY11U): dois celulares jogando ao mesmo tempo, no mapa e nas trocas.
 
-<a href="https://youtu.be/I-fDqdkY11U" title="Vídeo de demonstração do Kartaz no YouTube">
-  <img src="https://img.youtube.com/vi/I-fDqdkY11U/hqdefault.jpg" alt="Vídeo de demonstração do Kartaz no YouTube" width="560">
-</a>
+> ⚠️ **Situação: projeto didático, sem fins lucrativos.** O app funciona, mas não será publicado em lojas. As cartas usam nomes e imagens baseadas em fotos de **pessoas reais** (jogadores de futebol), por isso ele não é vendido, não tem anúncios nem compras reais. Leia o [Aviso legal](#aviso-legal).
 
-▶️ [Assista no YouTube](https://youtu.be/I-fDqdkY11U): dois celulares jogando ao mesmo tempo, mostrando o mapa multiplayer e as trocas em tempo real.
+## O que faz
 
-## Sobre o Projeto
-
-Kartaz é um jogo no estilo Pokémon GO, sem realidade aumentada: o jogador "anda" arrastando o mapa, encontra cartas, moedas, baterias e bandeiras, monta a coleção, escala um time de 5 titulares e troca cartas com outros jogadores em tempo real.
-
-- **Cartas únicas:** cada carta é uma cópia numerada de um jogador (`669 / 1000`), com no máximo um dono. O catálogo tem 1.000 jogadores.
-- **Mapa vivo e compartilhado:** o mundo é dividido em células H3. Cada área tem a sua sala em tempo real, com os outros jogadores, os itens e uma bandeira de descoberta.
-- **Economia no servidor:** energia, XP, nível, coletas, cartas e trocas são decididos pelo backend. O app só envia intenções.
-- **Time com química:** bônus por titulares da mesma seleção e do mesmo clube, com um botão "Auto" que encontra a melhor escalação.
-- **Trocas N × M** com aceite em transação atômica e notificação local.
+- **Mapa vivo:** o mundo é dividido em hexágonos, e cada área tem a sua sala em tempo real, com outros jogadores e itens.
+- **Cartas únicas:** cada carta é uma cópia numerada (`669 / 1000`), com no máximo um dono. São 1.000 jogadores no catálogo.
+- **Time com química:** cinco titulares, com bônus por seleção e por clube. O botão "Auto" acha a melhor escalação.
+- **Trocas:** várias cartas por várias cartas, com aviso quando a outra pessoa aceita.
+- **Coleção sem internet:** o catálogo abre na hora, com busca e filtros.
 - **Três idiomas:** português, inglês e espanhol.
 
-As regras completas, do ponto de vista do jogador, estão em [Como jogar](Como_jogar.md).
+As regras completas estão em [Como jogar](Como_jogar.md).
 
-O projeto foi um exercício deliberado de **multiplayer autoritativo no celular**. Um mapa com itens é simples enquanto existe um jogador só. Fica difícil quando várias pessoas olham para a mesma área ao mesmo tempo: todo mundo precisa ver as mesmas cartas, só uma pessoa pode pegar cada uma, e quem cruza de uma área para outra não pode cair num "buraco" sem sala. Quase todas as decisões abaixo saem desse problema.
+## Decisões técnicas
 
-## Stack
+Um mapa com itens é simples para um jogador só. Fica difícil com vários na mesma área: todos precisam ver as mesmas cartas, só um pode pegar cada uma, e quem muda de área não pode ficar sem sala. O servidor decide tudo isso, e o app só envia intenções. O servidor é o backend da Rocketseat; o que está neste repositório é o app.
 
-### App (`mobile/Kartazapp`)
+### Trocar de sala sem ficar no vazio
 
-| Tecnologia | Versão | Papel no projeto |
-|------------|--------|------------------|
-| React Native | 0.86 | Base do aplicativo |
-| Expo | ~57.0.26 | Plataforma e build (Continuous Native Generation) |
-| Expo Router | ~57.0.24 | Rotas por arquivo, com typed routes |
-| TypeScript | ~6.0 | Tipagem estrita, incluindo o contrato entre View e ViewModel |
-| React Compiler | — | Memoização automática |
-| Reanimated | 4.5 | Animações na UI thread |
-| React Native Skia / SVG | 2.6 / 15 | Brilhos, gradientes e arte das cartas |
-| react-native-maps | 1.27 | Mapa Google com estilo escuro |
-| TanStack Query | 5 | Dados da API REST, cache e paginação |
-| @colyseus/sdk | 0.17 | Sala em tempo real |
-| h3-js | 4.5 | Grade geográfica hexagonal |
-| expo-sqlite | ~57.0 | Catálogo de jogadores offline |
-| i18next | 26 | Português, inglês e espanhol |
+Ao cruzar a borda de um hexágono, o app entra na sala nova e só depois confirma a saída da antiga.
 
-### Backend (Rocketseat)
+**O que pesou:** por um instante, as duas salas ficam vivas. Por isso, cada mensagem confere se ainda vem da sala atual, para uma resposta atrasada não apagar o estado novo.
 
-| Tecnologia | Papel no projeto |
-|------------|------------------|
-| Fastify | API REST (auth, usuário, jogadores, trocas, carteira, time) |
-| Colyseus 0.17 | Salas em tempo real, uma por célula H3 |
-| Prisma 7 + PostgreSQL | Persistência |
-| h3-js | Salas, colisão e coleta |
-| JWT próprio | Convidado, Google e Apple, com refresh token |
+### A melhor escalação não é a dos cinco maiores
 
-## Decisões Técnicas
+O bônus de química faz um jogador mais fraco valer mais. O "Auto" testa todas as combinações de cinco, num grupo reduzido a no máximo 45 cartas.
 
-### Uma sala por hexágono
+**O que pesou:** testar a coleção inteira seria lento no aparelho. O corte mantém os 25 melhores e os destaques de cada seleção e clube, com cerca de 1,2 milhão de combinações no pior caso.
 
-O mundo é uma grade H3 em três resoluções, cada uma com um papel:
+### Catálogo no aparelho, progresso na rede
 
-| Resolução | Papel |
-|---|---|
-| **8** | Sala Colyseus (a "área" do jogo) |
-| **9** | Célula do jogador e visibilidade das cartas |
-| **12** | Colisão: pegar um item é estar na mesma célula res 12 que ele |
+Os 1.000 jogadores vão compactados no app e entram num banco SQLite na primeira abertura. Só o progresso das cartas depende da rede.
 
-O app conecta **só na sala da célula atual**. Nada de outras salas chega ao celular, então o tráfego não cresce com o tamanho do mundo. As salas vizinhas (anel k1) ficam em stand-by no servidor, prontas para a troca.
+**O que pesou:** o app precisa conferir a versão do catálogo de tempos em tempos. Em troca, a coleção abre sem esperar o servidor.
 
-### Handoff entre salas sem "buraco"
+### Regras repetidas no app
 
-Cruzar a borda de um hexágono é trocar de sala. Se o app saísse da antiga antes de entrar na nova, haveria um intervalo em que o jogador não existe em lugar nenhum. A ordem foi invertida: o servidor manda `changeRoom`, o app entra na nova sala e **só então** confirma `switchedRoom` na antiga.
+O app guarda uma cópia de regras como energia máxima e tabela de bônus, para mostrar a prévia certa.
 
-```ts
-// mobile/Kartazapp/src/hooks/use-cell-room/use-cell-room.ts
-const changeRoom = useCallback(async (room: Room, message: ChangeRoomMessage) => {
-  if (switchingRef.current) return;
-  switchingRef.current = true;
-  try {
-    const next = await joinRef.current({ fuel: message.fuel, xp: message.xp, level: message.level });
-    // Só libera a sala antiga depois de estar na nova (o servidor então remove o jogador dela).
-    if (next) room.send('switchedRoom', { handoffId: message.handoffId });
-  } finally {
-    switchingRef.current = false;
-  }
-}, []);
-```
+**O que pesou:** se a cópia ficar diferente do servidor, o pior caso é uma prévia errada, nunca uma regra burlada. O certo seria o app ler essas regras do servidor ao abrir.
 
-Durante a troca, as duas salas ficam vivas por um instante. Por isso cada assinatura confere se ainda é a sala atual, para que um patch atrasado da sala antiga não sobrescreva o estado da nova:
+O código de cada decisão, a coleta com um só dono, o sorteio das cartas e a curva de nível estão em [docs/arquitetura.md](docs/arquitetura.md).
 
-```ts
-room.onStateChange((state) => {
-  if (roomRef.current !== room) return;
-  applyState(state, room.sessionId, profileRef.current?.userId ?? '');
-});
-```
-
-### Sorteio determinístico: todos veem as mesmas cartas
-
-As cartas de cada área são sorteadas em janelas de 15 minutos. Em vez de guardar o resultado, o sorteio é **função da célula e da janela**: uma semente com os dois gera sempre o mesmo número, em qualquer instância do servidor.
-
-```js
-// backend/src/services/cellRoomCardService.js
-function roomCardCountInWindow(roomCell, nowMs = Date.now()) {
-  if (!roomCell) return 0;
-  const roll = createSeededRng(`cardwindow:${String(roomCell)}:${currentCardWindow(nowMs)}`)();
-  const tier = getCardSpawnConfig().roomCardCountChances.find(({ chance }) => roll < chance);
-  return tier ? tier.count : 0;
-}
-```
-
-As chances são acumuladas (≥1 carta 30%, ≥2 15%, ≥3 5%, 5 cartas 1%), então 70% das janelas ficam vazias, o que faz uma carta encontrada ter valor.
-
-### Coleta atômica: só um dono por carta
-
-Dois jogadores podem passar pela mesma carta no mesmo frame. A coleta não lê e depois escreve: ela é um único `updateMany` condicionado ao estado esperado. Se outra transação chegou antes, `count` volta 0 e o segundo jogador recebe `collectCardRejected`.
-
-```js
-// backend/src/colyseus/cards/cardRoomRuntime.js
-const updated = await tx.instance.updateMany({
-  where: {
-    id: String(cardInstanceId),
-    reservedByRoomId: String(room.roomId),
-    ownerId: null,
-    foundWhen: null,
-  },
-  data: {
-    ownerId: String(user.id),
-    reservedByRoomId: null,
-    foundWhen: new Date(),
-    foundWhereLat: Number(user.lat ?? 0),
-    foundWhereLng: Number(user.lng ?? 0),
-  },
-});
-```
-
-A **reserva** da carta pela sala segue o mesmo padrão. Antes, várias salas sorteando ao mesmo tempo pegavam as mesmas cópias do pool, e a coleta falhava depois. Ao iniciar, o servidor também devolve ao pool as reservas de salas que não existem mais, senão essas cartas ficariam presas para sempre.
-
-### Nível derivado, nunca armazenado
-
-O nível não é uma coluna: é sempre calculado a partir do XP total, com uma curva de potência configurável por variável de ambiente.
-
-```js
-// backend/src/rules/levelRules.js
-function xpToNextLevel(level) {
-  const l = Math.max(1, Math.floor(Number(level) || 1));
-  return Math.round((LEVEL_XP_BASE * l ** LEVEL_XP_EXPONENT) / 10) * 10;
-}
-```
-
-Com os padrões (100 e 1,5): 1→2 = 100 XP, 5→6 = 1.120, 10→11 = 3.160. Mudar a curva rebalanceia todos os jogadores de uma vez, sem migração. O mesmo vale para os outros números do jogo: energia, radar, chances e preços têm padrão no código e podem ser trocados no `.env`.
-
-### A melhor escalação por busca exaustiva podada
-
-O overall do time é `soma × (1 + bônus%)`, e o bônus é cumulativo: cada seleção e cada clube com 2 ou mais titulares soma o seu. Isso faz o "pegar os 5 maiores" errar, porque um jogador mais fraco pode valer mais pela química. O botão "Auto" testa todas as combinações de 5, mas num conjunto podado: os 25 melhores no geral mais os melhores de cada seleção e de cada clube, com teto de 45 cartas.
-
-```ts
-// mobile/Kartazapp/src/lib/team/team-scoring.ts
-/** Melhores no geral que entram na busca. */
-const TOP_OVERALL = 25;
-/** Por seleção e por clube, os melhores que entram (para achar combinações com bônus). */
-const TOP_PER_GROUP = LINEUP_SIZE;
-/** Teto da busca: C(45, 5) ≈ 1,2 milhão de combinações, rápido o bastante no aparelho. */
-const MAX_POOL = 45;
-```
-
-A mesma função `computeTeamScore` existe no backend, que é quem salva o valor oficial. No app ela serve para o preview ao trocar titulares.
-
-### Catálogo offline, progresso online
-
-O catálogo de 1.000 jogadores vem num `.json.gz` embutido no app e é importado para SQLite na primeira abertura. A coleção abre na hora, com busca e filtros, sem rede. O app sincroniza a versão do catálogo a cada 6 horas e o progresso das cartas (quantas cópias já foram encontradas) a cada minuto.
-
-### Um trade-off assumido
-
-As regras que o app precisa conhecer (energia máxima, custo do radar, tabelas de bônus) estão **duplicadas** em `lib/game/rules.ts`, espelhando o backend. Funciona porque o servidor é sempre quem decide, então o pior caso de divergência é um preview errado, nunca uma regra burlada. Mesmo assim, é uma fonte de bug silenciosa. A correção certa é uma rota `/config` que o app lê ao iniciar, e ela está na lista de próximos passos.
-
-## Como Rodar
+## Como rodar
 
 ### Pré-requisitos
 
@@ -235,88 +105,21 @@ npx expo run:ios --device    # ou: npx expo run:android
 
 O projeto usa build nativo (`expo run:*`), não Expo Go. As pastas `ios/` e `android/` são geradas: para aplicar mudanças do `app.config.ts`, apague a pasta e rode o build de novo. O app foi testado em iPhone com **conta gratuita da Apple**, por isso usa apenas notificações locais (sem push remoto).
 
-## Arquitetura em Detalhe
+## Stack e estrutura
 
-### MVVM em todas as telas
-
-As rotas em `src/app/` têm uma linha só e reexportam a tela:
-
-```tsx
-// src/app/(tabs)/map.tsx — o arquivo inteiro
-export { default } from '@/screens/map';
-```
-
-Cada tela em `src/screens/<tela>/` é um trio:
-
-- **`use-view-model.ts`:** estado, queries, mutations, regras, navegação e handlers. Sem JSX.
-- **`view.tsx`:** só UI. Recebe tudo por props; não chama API, `router` nem `toast`.
-- **`index.tsx`:** `const vm = useXViewModel(); return <XView {...vm} />`.
-
-Componentes com lógica própria (modal de pack, modal de abastecer, filtros da coleção, card de proposta de troca, botões de login social) seguem o mesmo trio numa pasta. Componentes só visuais ficam num arquivo. O view model do mapa, que é o maior do app, foi dividido em hooks menores.
-
-### Sala em tempo real como hook
-
-`hooks/use-cell-room/` concentra tudo que é Colyseus:
-
-| Arquivo | Responsabilidade |
+| Tecnologia | Papel no projeto |
 |---|---|
-| `use-cell-room.ts` | Conexão, handoff entre salas, reconexão com backoff (1 s → 15 s) e saída em segundo plano |
-| `use-room-state.ts` | Estado visível da sala, com assinaturas para evitar re-render |
-| `room-messages.ts` | Mensagens do servidor (pack, coleta, troca aceita, movimento recusado) |
+| React Native, Expo e TypeScript | Base do app |
+| Expo Router | Rotas por arquivos |
+| Colyseus (SDK) | Sala em tempo real |
+| H3 | Grade de hexágonos do mapa |
+| react-native-maps | Mapa do Google, com estilo escuro |
+| TanStack Query | Dados da API, cache e paginação |
+| expo-sqlite | Catálogo sem internet |
+| Reanimated, Skia e SVG | Animações, brilhos e arte das cartas |
+| i18next | Português, inglês e espanhol |
 
-As funções puras ficam em `lib/colyseus/cell-state.ts`. Pedidos com resposta (radar, compra de energia) passam por `room-request.ts`, um por vez, presos à sala em que foram enviados e com timeout de 10 s.
-
-### Explore Mode
-
-O Explore Mode liga com zoom ≥ 18. Só então o app conecta na sala, e arrastar o mapa vira andar: a posição do jogador é o centro da tela, e a distância andada gasta energia e dá XP no servidor. Com o zoom afastado, o mapa é livre, sem dados e sem gastar energia. Sem energia, o servidor responde `moveRejected` e o mapa volta para a última posição aceita.
-
-### Nada de cor ou número solto
-
-- **Cores** só de `src/theme/`. `base-colors.json` é lido pelo tema e pelo `app.config.ts` (splash e ícone Android), então o fundo é o mesmo da abertura até as telas.
-- **`game-colors.ts`:** cores por raridade, classe de série, status de troca e dificuldade da área.
-- **`lib/game/rules.ts`:** regras espelhadas do backend.
-- **`lib/query/config.ts`** e **`lib/storage/keys.ts`:** `staleTime`, tamanho de página, debounce de busca e chaves do SecureStore.
-
-<details>
-<summary><b>Raridade e classe de série: dois eixos independentes</b></summary>
-
-A **raridade** vem do jogador (overall): lendária ≥ 90, épica ≥ 87, rara ≥ 84, senão comum. A **classe de série** vem da cópia: a nº 1 e a última são **extreme** (dourada), as primeiras até max(3, 1% da tiragem) são **elite** (roxa), e o resto é **standard** (azul).
-
-Por isso uma carta comum `1 / 1000` também é especial. A classe é calculada no servidor e define a borda, o selo e o brilho do `CardReveal`, o componente da carta virada com giro 3D.
-
-</details>
-
-<details>
-<summary><b>Trocas atômicas</b></summary>
-
-Uma proposta é N cartas minhas por M cartas de outro jogador, sem moeda, e passa pelos status `PENDING`, `ACCEPTED`, `DECLINED` e `CANCELLED`. Titulares não podem ser oferecidos.
-
-O aceite troca todos os donos numa única transação. Quem propôs é avisado pela sala (`tradeAccepted` via `sendToUser`) e, se o app estava fechado, ele confere as trocas aceitas ao voltar, com um marcador de "visto" no SecureStore para não notificar duas vezes.
-
-</details>
-
-<details>
-<summary><b>Packs liberados por movimento</b></summary>
-
-O pack de boas-vindas (5 cartas, cria o time) e o diário (2 cartas a cada 24 h) não chegam ao entrar na sala, e sim **depois de andar 10 metros**. Assim o pack nunca aparece por cima da animação de entrada do mapa, e quem só abre o app sem jogar não recebe nada. O modal revela carta por carta.
-
-</details>
-
-<details>
-<summary><b>Notificações sem push remoto</b></summary>
-
-O plugin `expo-notifications` no `app.json` liga o entitlement `aps-environment`, que quebra o build numa conta gratuita da Apple. O `app.config.ts` tem um plugin próprio, `withoutRemotePush`, que remove essa permissão ao gerar o projeto iOS. O app usa apenas notificações locais.
-
-</details>
-
-<details>
-<summary><b>Toast próprio</b></summary>
-
-O sistema de toast tem variantes e gestos: arrastar para os lados ou para cima dispensa, puxar para baixo fixa. O estado fica numa store mínima em `lib/toast/`, chamada pelos view models e nunca pelas views.
-
-</details>
-
-## Estrutura do Projeto
+No servidor, o backend da Rocketseat usa Fastify, Colyseus, Prisma e PostgreSQL.
 
 ```
 Kartaz/
@@ -336,38 +139,21 @@ Kartaz/
 
 O backend (`backend/`) é o projeto da Rocketseat e está no `.gitignore` deste repositório.
 
-## Funcionalidades
+As telas seguem **MVVM**: a rota só reexporta a tela, a View só mostra, e o view model guarda estado e regras.
 
-- **Login** como convidado, com Google ou com Apple, e vínculo de conta depois
-- **Onboarding** em carrossel na primeira abertura
-- **Mapa multiplayer** com salas por hexágono, "Perto" (jogadores na área e vizinhas) e handoff entre salas
-- **Explore Mode**: andar arrastando o mapa, com energia e XP calculados no servidor
-- **Cartas no mapa** com sorteio determinístico por área a cada 15 minutos
-- **Moedas e baterias** com coleta automática ao passar por cima
-- **Bandeiras de descoberta**: o primeiro a chegar vira dono da área e ganha XP
-- **Radar** pago com energia, que revela todas as cartas da área
-- **Packs** de boas-vindas e diário, revelados carta por carta
-- **Curva de nível** com nível derivado do XP
-- **Coleção** offline em grade, lista ou por seleção, e **Minha Coleção** com filtros
-- **Detalhe da carta** com estatísticas animadas, dados da cópia e descoberta global
-- **Time de 5 titulares** com bônus de seleção e clube e escalação automática
-- **Trocas N × M** com aceite atômico e notificação local
-- **Perfil** com avatar, bio e estatísticas
-- **i18n** em português, inglês e espanhol
+## Limites conhecidos
 
-## Próximos Passos
+- **Sem testes automáticos.** As funções puras do app já estão separadas para isso.
+- **Velocidade sem limite:** o servidor cobra energia pela distância, mas não impede atravessar salas rápido demais. Isso precisa ser resolvido antes de abrir o jogo para mais pessoas.
+- **Números de exemplo:** parte do perfil e da aba Conquistas ainda não é real.
+- **Android:** falta um build atualizado para baixar.
+- **Precisa de base própria:** este repositório não traz jogadores nem fotos.
 
-Lacunas conhecidas e ideias para o futuro:
+## Próximos passos
 
-- **Batalhas PvP entre jogadores.** O backend já tem a base (`BattleChallenge`, rotas `/battles` e `/battle-tiers`, configuração de batalha do time), mas o app ainda não tem tela. A ideia é desafiar outro jogador da mesma área e comparar os times, com o overall e a química decidindo o resultado e moedas ou XP como recompensa.
-- **Validação de velocidade no servidor.** Hoje o servidor cobra energia pela distância, mas não limita a velocidade entre um movimento e outro. Um limite em metros por segundo impede atravessar salas rápido demais (com script ou com o dedo) para coletar itens, o que é essencial antes de abrir o jogo para mais pessoas.
-- **Testes.** As funções puras (`cell-state`, `room-request`, `team-scoring`, `player-row-mapper`) já estão prontas para Jest com `jest-expo`.
-- **Rota `/config`.** O backend manda as regras de jogo ao app, eliminando a duplicação em `lib/game/rules.ts`.
-- **Conquistas e estatísticas reais.** Parte dos números do perfil e da aba Conquistas ainda é mock.
-- **Missões diárias**, como fonte de energia e moedas para quem não tem bateria por perto, já que a recarga por tempo está desligada.
-- **Ranking de times** no app. O backend já tem `/teams/leaderboard`.
-- **Regras de negócio em `services/`** no backend, tirando a lógica que ainda está em `teamRoutes.js` e `userRoutes.js`.
-- **Build Android** atualizado e distribuível.
+- **Batalhas entre jogadores:** desafiar alguém da mesma área e comparar os times. O backend já tem a base; falta a tela.
+- **Missões diárias:** uma fonte de energia e moedas para quem não tem bateria por perto.
+- **Ranking de times:** o backend já tem a rota, e o app ainda não a mostra.
 
 ## Aviso legal
 
@@ -402,10 +188,6 @@ As bibliotecas usadas (Expo, React Native, TanStack Query, Reanimated, Gesture H
 
 ## Autor
 
-**Enzo Felix** — Engenheiro de software com foco em IA
+**Enzo Felix**, engenheiro de software com foco em IA
 
 [Portfólio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
-
----
-
-Desenvolvido a partir do projeto Go Rocket League, da [Rocketseat](https://www.rocketseat.com.br/).
