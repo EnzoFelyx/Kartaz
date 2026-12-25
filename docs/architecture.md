@@ -207,3 +207,21 @@ The `expo-notifications` plugin in `app.json` enables the `aps-environment` enti
 The toast system has variants and gestures: swiping sideways or up dismisses, pulling down pins it. State lives in a minimal store in `lib/toast/`, called by view models and never by views.
 
 </details>
+
+## Folders
+
+```
+Kartaz/
+├── mobile/Kartazapp/          # Expo app
+│   └── src/
+│       ├── app/               # Expo Router routes: (tabs), card/[id], trades/new...
+│       ├── screens/           # MVVM screens (view model + view + index)
+│       ├── components/        # By domain (cards, map, hud, team, trades...) and ui/
+│       ├── hooks/             # queries/ (React Query), use-cell-room/ (Colyseus)
+│       ├── lib/               # api, auth, colyseus, db (SQLite), game, h3, sync, team...
+│       ├── theme/             # Colors, spacing, motion and map styles
+│       └── i18n/              # pt, en, es
+├── UI_REACT_para_referencia/  # UI prototype used as a visual reference
+├── Como_jogar.md / How_To_Play.md
+└── LICENSE
+```

@@ -207,3 +207,21 @@ O plugin `expo-notifications` no `app.json` liga o entitlement `aps-environment`
 O sistema de toast tem variantes e gestos: arrastar para os lados ou para cima dispensa, puxar para baixo fixa. O estado fica numa store mínima em `lib/toast/`, chamada pelos view models e nunca pelas views.
 
 </details>
+
+## Pastas
+
+```
+Kartaz/
+├── mobile/Kartazapp/          # App Expo
+│   └── src/
+│       ├── app/               # Rotas do Expo Router: (tabs), card/[id], trades/new...
+│       ├── screens/           # Telas em MVVM (view model + view + index)
+│       ├── components/        # Por domínio (cards, map, hud, team, trades...) e ui/
+│       ├── hooks/             # queries/ (React Query), use-cell-room/ (Colyseus)
+│       ├── lib/               # api, auth, colyseus, db (SQLite), game, h3, sync, team...
+│       ├── theme/             # Cores, espaçamento, motion e estilos do mapa
+│       └── i18n/              # pt, en, es
+├── UI_REACT_para_referencia/  # Protótipo de interface usado como referência visual
+├── Como_jogar.md / How_To_Play.md
+└── LICENSE
+```

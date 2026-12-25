@@ -49,44 +49,11 @@ The 1,000 players ship compressed in the app and go into a SQLite database on fi
 
 **The trade-off:** the app has to check the catalog version from time to time. In return, the collection opens without waiting for the server.
 
-### Rules repeated in the app
-
-The app keeps a copy of rules such as max energy and the bonus table, to show the right preview.
-
-**The trade-off:** if the copy differs from the server, the worst case is a wrong preview, never a broken rule. The right fix is for the app to read these rules from the server when it opens.
-
 The code for each decision, the single-owner pickup, the card draw, and the level curve are in [docs/architecture.md](docs/architecture.md).
 
 ## Getting started
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/en/) 20 or later
-- [Docker](https://www.docker.com/) (for PostgreSQL)
-- [Xcode](https://developer.apple.com/xcode/) (iOS, macOS only) or [Android Studio](https://developer.android.com/studio)
-- A [Google Maps Platform](https://developers.google.com/maps) key
-
-### 1. Backend
-
-The backend is Rocketseat's [go-rocket-league-backend](https://github.com/rocketseat-education/go-rocket-league-backend) and is not part of this repository. It needs PostgreSQL and a `.env` with at least `DATABASE_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `JWT_SECRET` and `ADMIN_API_TOKEN`.
-
-```bash
-node --env-file=.env src/server.js
-```
-
-Colyseus owns port 3000 and forwards HTTP requests to Fastify.
-
-### 2. Player database
-
-**This repository doesn't include any player database or photos.** The app expects the file `mobile/Kartazapp/assets/data/players-initial.json.gz`, which is in `.gitignore`. To generate it:
-
-1. Import the players into the backend through the admin route `POST /admin/players/import-csv`, using a CSV you have the right to use.
-2. Generate the exported version: `POST /admin/players/generate-version`.
-3. Copy it to the app, from `mobile/Kartazapp`: `npm run seed:copy`.
-
-More details in [`mobile/Kartazapp/assets/data/README.md`](mobile/Kartazapp/assets/data/README.md).
-
-### 3. App
+The app doesn't run on its own. It needs [Rocketseat's backend](https://github.com/rocketseat-education/go-rocket-league-backend), a Google Maps key, and a player database, which **is not in this repository**. Once those are ready:
 
 ```bash
 cd mobile/Kartazapp
@@ -95,15 +62,7 @@ cp .env.example .env.local   # fill in the variables
 npx expo run:ios --device    # or: npx expo run:android
 ```
 
-| Variable | What it's for |
-|---|---|
-| `GOOGLE_MAPS_API_KEY` | Google Maps key |
-| `EXPO_PUBLIC_API_BASE_URL` | Backend address. In development, `localhost` is automatically replaced with the computer's IP, so it works on a phone |
-| `EXPO_PUBLIC_ADMIN_API_KEY` | Same as the backend's `ADMIN_API_TOKEN`. **Development only**: `EXPO_PUBLIC_*` variables are bundled into the app |
-| `EXPO_PUBLIC_PLAYER_IMAGE_BASE_URL` | Optional. Photo server (`<base>/p<id>.webp`). Without it, cards show the default background. **Only use images you have the right to use** |
-| `EXPO_PUBLIC_H3_RES_USER_CELL` / `EXPO_PUBLIC_H3_RES_ROOM_CELL` | H3 resolutions (default 9 and 8), same as the backend |
-
-The project uses a native build (`expo run:*`), not Expo Go. The `ios/` and `android/` folders are generated: to apply `app.config.ts` changes, delete the folder and build again. The app was tested on an iPhone with a **free Apple account**, which is why it uses local notifications only (no remote push).
+The full steps and the variables are in [docs/running.md](docs/running.md).
 
 ## Stack and structure
 
@@ -120,22 +79,6 @@ The project uses a native build (`expo run:*`), not Expo Go. The `ios/` and `and
 | i18next | Portuguese, English, and Spanish |
 
 On the server, Rocketseat's backend uses Fastify, Colyseus, Prisma, and PostgreSQL.
-
-```
-Kartaz/
-├── mobile/Kartazapp/          # Expo app
-│   └── src/
-│       ├── app/               # Expo Router routes: (tabs), card/[id], trades/new...
-│       ├── screens/           # MVVM screens (view model + view + index)
-│       ├── components/        # By domain (cards, map, hud, team, trades...) and ui/
-│       ├── hooks/             # queries/ (React Query), use-cell-room/ (Colyseus)
-│       ├── lib/               # api, auth, colyseus, db (SQLite), game, h3, sync, team...
-│       ├── theme/             # Colors, spacing, motion and map styles
-│       └── i18n/              # pt, en, es
-├── UI_REACT_para_referencia/  # UI prototype used as a visual reference
-├── Como_jogar.md / How_To_Play.md
-└── LICENSE
-```
 
 The backend (`backend/`) is Rocketseat's project and is in this repository's `.gitignore`.
 
